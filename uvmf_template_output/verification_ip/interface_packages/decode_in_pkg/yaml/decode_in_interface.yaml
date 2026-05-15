@@ -1,0 +1,102 @@
+uvmf:
+  interfaces:
+    decode_in:
+      clock: clk
+      config_constraints: []
+      config_vars: []
+      existing_library_component: 'True'
+      gen_inbound_streaming_driver: 'False'
+      hdl_pkg_parameters: []
+      hdl_typedefs:
+      - name: lc3_op_t
+        type: enum bit[3:0] {   BR   = 4'b0000, ADD  = 4'b0001, LD   = 4'b0010, ST   = 4'b0011, AND  = 4'b0101, LDR  = 4'b0110, STR  = 4'b0111, NOT  = 4'b1001, LDI  = 4'b1010, STI  = 4'b1011, JMP  = 4'b1100, LEA  = 4'b1110 }
+      hvl_pkg_parameters: []
+      hvl_typedefs: []
+      parameters: []
+      ports:
+      - dir: output
+        name: Instr_dout
+        reset_value: '''b0'
+        width: '16'
+      - dir: output
+        name: npc_in
+        reset_value: '''h3001'
+        width: '16'
+      - dir: output
+        name: enable_decode
+        reset_value: '''b0'
+        width: '1'
+      reset: rst
+      reset_assertion_level: 'True'
+      transaction_constraints:
+      - comment: ''
+        name: valid_op_c
+        value: '{ opcode inside { BR, ADD, LD, ST, AND, LDR, STR, NOT, LDI, STI, JMP, LEA }; }'
+      transaction_vars:
+      - comment: ''
+        iscompare: 'False'
+        isrand: 'True'
+        name: opcode
+        type: lc3_op_t
+        unpacked_dimension: ''
+      - comment: ''
+        iscompare: 'True'
+        isrand: 'True'
+        name: Instr_dout
+        type: bit [15:0]
+        unpacked_dimension: ''
+      - comment: ''
+        iscompare: 'True'
+        isrand: 'True'
+        name: npc_in
+        type: bit [15:0]
+        unpacked_dimension: ''
+      - comment: ''
+        iscompare: 'True'
+        isrand: 'False'
+        name: enable_decode
+        type: bit
+        unpacked_dimension: ''
+      - comment: ''
+        iscompare: 'False'
+        isrand: 'True'
+        name: sr
+        type: bit [2:0]
+        unpacked_dimension: ''
+      - comment: ''
+        iscompare: 'False'
+        isrand: 'True'
+        name: sr1
+        type: bit [2:0]
+        unpacked_dimension: ''
+      - comment: ''
+        iscompare: 'False'
+        isrand: 'True'
+        name: sr2
+        type: bit [2:0]
+        unpacked_dimension: ''
+      - comment: ''
+        iscompare: 'False'
+        isrand: 'True'
+        name: imm5
+        type: bit [4:0]
+        unpacked_dimension: ''
+      - comment: ''
+        iscompare: 'False'
+        isrand: 'True'
+        name: pc_offset9
+        type: bit [8:0]
+        unpacked_dimension: ''
+      - comment: ''
+        iscompare: 'False'
+        isrand: 'True'
+        name: baser
+        type: bit [2:0]
+        unpacked_dimension: ''
+      - comment: ''
+        iscompare: 'False'
+        isrand: 'True'
+        name: pc_offset6
+        type: bit [5:0]
+        unpacked_dimension: ''
+      use_dpi_link: 'False'

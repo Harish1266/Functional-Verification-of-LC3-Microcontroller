@@ -1,0 +1,69 @@
+uvmf:
+  interfaces:
+    decode_out:
+      clock: clk
+      config_constraints: []
+      config_vars: []
+      existing_library_component: 'True'
+      gen_inbound_streaming_driver: 'False'
+      hdl_pkg_parameters: []
+      hdl_typedefs: []
+      hvl_pkg_parameters: []
+      hvl_typedefs: []
+      parameters: []
+      ports:
+      - dir: input
+        name: W_Control
+        reset_value: '''b0'
+        width: '2'
+      - dir: input
+        name: Mem_Control
+        reset_value: '''b0'
+        width: '1'
+      - dir: input
+        name: E_Control
+        reset_value: '''b0'
+        width: '6'
+      - dir: input
+        name: IR
+        reset_value: '''b0'
+        width: '16'
+      - dir: input
+        name: npc_out
+        reset_value: '''h3001'
+        width: '16'
+      reset: rst
+      reset_assertion_level: 'True'
+      transaction_constraints: []
+      transaction_vars:
+      - comment: ''
+        iscompare: 'True'
+        isrand: 'False'
+        name: W_Control
+        type: bit [1:0]
+        unpacked_dimension: ''
+      - comment: ''
+        iscompare: 'True'
+        isrand: 'False'
+        name: Mem_Control
+        type: bit
+        unpacked_dimension: ''
+      - comment: ''
+        iscompare: 'True'
+        isrand: 'False'
+        name: E_Control
+        type: bit [5:0]
+        unpacked_dimension: ''
+      - comment: ''
+        iscompare: 'True'
+        isrand: 'False'
+        name: IR
+        type: bit [15:0]
+        unpacked_dimension: ''
+      - comment: ''
+        iscompare: 'True'
+        isrand: 'False'
+        name: npc_out
+        type: bit [15:0]
+        unpacked_dimension: ''
+      use_dpi_link: 'False'

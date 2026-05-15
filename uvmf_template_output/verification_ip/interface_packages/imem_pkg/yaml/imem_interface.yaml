@@ -1,0 +1,69 @@
+uvmf:
+  interfaces:
+    imem:
+      clock: clk
+      config_constraints: []
+      config_vars: []
+      existing_library_component: 'True'
+      gen_inbound_streaming_driver: 'False'
+      hdl_pkg_parameters: []
+      hdl_typedefs: []
+      hvl_pkg_parameters: []
+      hvl_typedefs: []
+      parameters: []
+      ports:
+      - dir: input
+        name: Instr_dout
+        reset_value: '''b0'
+        width: '16'
+      - dir: input
+        name: complete_instr
+        reset_value: '''b0'
+        width: '1'
+      - dir: output
+        name: PC
+        reset_value: '''b0'
+        width: '16'
+      - dir: output
+        name: instrmem_rd
+        reset_value: '''b0'
+        width: '1'
+      - dir: output
+        name: I_macc
+        reset_value: '''b0'
+        width: '1'
+      reset: rst
+      reset_assertion_level: 'False'
+      transaction_constraints: []
+      transaction_vars:
+      - comment: ''
+        iscompare: 'True'
+        isrand: 'False'
+        name: Instr_dout
+        type: bit [15:0]
+        unpacked_dimension: ''
+      - comment: ''
+        iscompare: 'False'
+        isrand: 'False'
+        name: complete_instr
+        type: bit
+        unpacked_dimension: ''
+      - comment: ''
+        iscompare: 'True'
+        isrand: 'True'
+        name: PC
+        type: bit [15:0]
+        unpacked_dimension: ''
+      - comment: ''
+        iscompare: 'True'
+        isrand: 'True'
+        name: instrmem_rd
+        type: bit
+        unpacked_dimension: ''
+      - comment: ''
+        iscompare: 'True'
+        isrand: 'True'
+        name: I_macc
+        type: bit
+        unpacked_dimension: ''
+      use_dpi_link: 'False'
